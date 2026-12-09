@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10172a" />
+  <title>Prasad AI Studio</title>
+  <style>
+    :root { --bg:#0b1020; --panel:#141d33; --panel2:#1b2946; --text:#f5f7ff; --muted:#aab6d0; --blue:#6ea8fe; --line:#2a3856; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:linear-gradient(145deg,#0b1020,#111b31); color:var(--text); min-height:100vh; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px clamp(16px,4vw,48px); border-bottom:1px solid var(--line); position:sticky; top:0; background:#0b1020ed; backdrop-filter:blur(12px); z-index:5; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:.2px; }
+    .logo { display:grid; place-items:center; width:42px; height:42px; border-radius:14px; background:linear-gradient(135deg,#3978e8,#8b5cf6); font-size:22px; }
+    .tag { color:#b9d3ff; font-size:12px; border:1px solid #34517d; border-radius:99px; padding:6px 10px; }
+    main { width:min(1100px,92vw); margin:0 auto; padding:46px 0 60px; }
+    .hero { text-align:center; max-width:760px; margin:0 auto 34px; }
+    .eyebrow { color:#91baff; font-weight:700; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; }
+    h1 { font-size:clamp(34px,6vw,58px); line-height:1.08; margin:13px 0; }
+    .gradient { background:linear-gradient(90deg,#8fc1ff,#c4a5ff); color:transparent; background-clip:text; }
+    .hero p { color:var(--muted); font-size:clamp(15px,2vw,18px); line-height:1.7; }
+    .notice { margin:24px auto 0; max-width:700px; text-align:left; padding:13px 15px; background:#302813; border:1px solid #655027; border-radius:12px; color:#f7dfaa; font-size:13px; line-height:1.55; }
+    .section-title { display:flex; justify-content:space-between; align-items:end; gap:12px; margin:42px 0 16px; }
+    .section-title h2 { margin:0; font-size:23px; }
+    .section-title span { color:var(--muted); font-size:13px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .tool { text-align:left; padding:20px; border:1px solid var(--line); background:linear-gradient(160deg,var(--panel),#10182b); color:var(--text); border-radius:18px; cursor:pointer; transition:.18s; min-height:155px; }
+    .tool:hover { transform:translateY(-3px); border-color:#628ed7; background:var(--panel2); }
+    .tool .ico { font-size:27px; }
+    .tool h3 { margin:12px 0 6px; font-size:17px; }
+    .tool p { margin:0; color:var(--muted); font-size:13px; line-height:1.5; }
+    .workspace { margin-top:24px; border:1px solid var(--line); background:#111a2e; border-radius:18px; padding:20px; }
+    .workspace h2 { margin:0 0 6px; font-size:20px; }
+    .workspace .sub { color:var(--muted); margin:0 0 16px; font-size:13px; }
+    textarea { width:100%; min-height:105px; resize:vertical; border:1px solid #344563; background:#0b1222; color:var(--text); padding:14px; border-radius:12px; font:inherit; outline:none; }
+    textarea:focus { border-color:var(--blue); }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px; }
+    button.primary { border:0; border-radius:11px; padding:11px 17px; background:linear-gradient(90deg,#3978e8,#7658df); color:white; font-weight:700; cursor:pointer; }
+    button.secondary { border:1px solid var(--line); border-radius:11px; padding:10px 14px; background:#17233c; color:var(--text); cursor:pointer; }
+    #result { white-space:pre-wrap; line-height:1.65; color:#dbe6ff; margin-top:15px; padding:14px; border-radius:12px; background:#0b1222; border:1px solid var(--line); min-height:50px; display:none; }
+    footer { border-top:1px solid var(--line); color:var(--muted); text-align:center; padding:22px 14px; font-size:12px; }
+    @media(max-width:760px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } main { padding-top:32px; } }
+    @media(max-width:480px) { .grid { grid-template-columns:1fr; } .tool { min-height:unset; } header { padding:13px 16px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo">✦</div><span>Prasad AI Studio</span></div>
+    <span class="tag">पहिली आवृत्ती · Demo</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">WELCOME TO YOUR AI WORKSPACE</div>
+      <h1>तुमच्या कल्पनांना द्या <span class="gradient">AI ची ताकद</span></h1>
+      <p>लेखन, कथा, कल्पना, कोड आणि सर्जनशील कामांसाठी तुमचे स्वतःचे AI स्टुडिओ.</p>
+      <div class="notice"><strong>डेमो आवृत्ती:</strong> सध्या हे वेबसाइटचे फ्रंटएंड डिझाइन आहे. खालील साधने नमुना मजकूर दाखवतात; खरी AI उत्तरे मिळवण्यासाठी सुरक्षित बॅकएंड आणि AI API जोडणे पुढचा टप्पा आहे.</div>
+    </section>
+
+    <div class="section-title"><h2>AI Tools</h2><span>तुमचे स्वतःचे टूल्स</span></div>
+    <section class="grid" aria-label="AI tools">
+      <button class="tool" data-tool="chat"><div class="ico">💬</div><h3>AI Chat</h3><p>प्रश्न विचारा आणि AI सहाय्यकाची सुरुवात करा.</p></button>
+      <button class="tool" data-tool="story"><div class="ico">📖</div><h3>Story Maker</h3><p>मराठी कथा, संवाद आणि सीनची कल्पना तयार करा.</p></button>
+      <button class="tool" data-tool="image"><div class="ico">🎨</div><h3>AI Image Ideas</h3><p>चित्रांसाठी सविस्तर प्रॉम्प्ट तयार करा.</p></button>
+      <button class="tool" data-tool="video"><div class="ico">🎬</div><h3>AI Video Planner</h3><p>व्हिडिओची रूपरेषा आणि सीन सुचवा.</p></button>
+      <button class="tool" data-tool="voice"><div class="ico">🎙️</div><h3>AI Voice Script</h3><p>व्हॉइसओव्हरसाठी बोलण्याचा मजकूर तयार करा.</p></button>
+      <button class="tool" data-tool="code"><div class="ico">💻</div><h3>Coding Helper</h3><p>कोड समजून घेण्यासाठी आणि शिकण्यासाठी मदत.</p></button>
+    </section>
+
+    <section class="workspace">
+      <h2 id="workTitle">AI Studio Workspace</h2>
+      <p class="sub" id="workSub">खाली तुमची कल्पना लिहा. हे डेमो सध्या नमुना प्रतिसाद दाखवते.</p>
+      <textarea id="prompt" placeholder="उदा. मला एका गरीब मुलाची 3 मिनिटांची मराठी 3D कार्टून कथा हवी आहे..."></textarea>
+      <div class="actions">
+        <button class="primary" id="runBtn">डेमो तयार करा</button>
+        <button class="secondary" id="clearBtn">मजकूर पुसा</button>
+      </div>
+      <div id="result" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Prasad AI Studio · Built as your first AI website</footer>
+
+  <script>
+    const titles = {
+      chat: ["AI Chat", "तुमचा प्रश्न लिहा."],
+      story: ["Story Maker", "कथेचा विषय, भाषा आणि लांबी लिहा."],
+      image: ["AI Image Ideas", "कशाचे चित्र हवे आहे ते वर्णन करा."],
+      video: ["AI Video Planner", "व्हिडिओचा विषय आणि कालावधी लिहा."],
+      voice: ["AI Voice Script", "आवाजासाठी कोणता मजकूर हवा ते लिहा."],
+      code: ["Coding Helper", "काय बनवायचे किंवा कोणता कोड समजून घ्यायचा ते लिहा."]
+    };
+    let currentTool = "chat";
+    const promptBox = document.getElementById("prompt");
+    const result = document.getElementById("result");
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.querySelectorAll(".tool").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTool = btn.dataset.tool;
+        document.getElementById("workTitle").textContent = titles[currentTool][0];
+        document.getElementById("workSub").textContent = titles[currentTool][1] + " (डेमो मोड)";
+        result.style.display = "none";
+        promptBox.focus();
+      });
+    });
+
+    document.getElementById("runBtn").addEventListener("click", () => {
+      const prompt = promptBox.value.trim();
+      if (!prompt) {
+        result.textContent = "कृपया आधी तुमची कल्पना किंवा प्रश्न लिहा.";
+      } else {
+        result.textContent =
+          "तुमची विनंती नोंदवली आहे:\n\n" + prompt +
+          "\n\nपुढचा टप्पा: या टूलला सुरक्षित सर्व्हर-बॅकएंड आणि AI API शी जोडल्यावर खरे AI उत्तर येथे दिसेल.";
+      }
+      result.style.display = "block";
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      promptBox.value = "";
+      result.textContent = "";
+      result.style.display = "none";
+    });
+  </script>
+</body>
+</html>
